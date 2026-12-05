@@ -1,5 +1,5 @@
-/* Generated from GreekText.js; run node scripts/build-web.js. MIT. */
-/* dwrean Voice Studio - Greek text engine v0.2. ES5 for Windows Script Host. */
+/* Generated from core/greek-text.js; run node scripts/build-web.js. MIT. */
+/* dwrean Voice Studio — shared Greek text engine. ES5, MIT. */
 (function () {
     var units=['μηδέν','ένα','δύο','τρία','τέσσερα','πέντε','έξι','επτά','οκτώ','εννέα','δέκα','έντεκα','δώδεκα','δεκατρία','δεκατέσσερα','δεκαπέντε','δεκαέξι','δεκαεπτά','δεκαοκτώ','δεκαεννέα'];
     var tens=['','','είκοσι','τριάντα','σαράντα','πενήντα','εξήντα','εβδομήντα','ογδόντα','ενενήντα'];

@@ -4,7 +4,7 @@
 
 ## Πρώτη φάση: κοινός μηχανισμός κειμένου
 
-Το GreekText.js παραμένει η πηγή αλήθειας. Το `node scripts/build-web.js` δημιουργεί το UTF-8 browser build, χωρίς ActiveX και WScript. Με `node scripts/build-web.js --check` και `node tests/browser-text.test.js` ελέγχουμε ότι η συμπεριφορά παραμένει ίδια. Το `web/index.html` ανοίγει απευθείας στον browser από το αποθετήριο που έχεις κατεβάσει. Είναι μόνο επεξεργασία κειμένου, όχι TTS.
+Το `core/greek-text.js` είναι πλέον η κοινή πηγή αλήθειας. Ο ειδικός κώδικας Windows βρίσκεται στο `adapters/windows/`. Το `node scripts/build-web.js` δημιουργεί τόσο το UTF-16LE Windows bundle όσο και το UTF-8 browser bundle, χωρίς ActiveX και WScript στον browser. Με `node scripts/build-web.js --check` και `node tests/browser-text.test.js` ελέγχουμε ότι η συμπεριφορά παραμένει ίδια. Το `web/index.html` ανοίγει απευθείας στον browser από το αποθετήριο που έχεις κατεβάσει. Είναι μόνο επεξεργασία κειμένου, όχι TTS.
 
 ## Δεύτερη φάση: Linux AppImage
 
@@ -20,6 +20,6 @@ macOS Intel/Apple Silicon: ξεχωριστά builds, δοκιμές και έλ
 
 ## Codeberg
 
-Διατήρησε το GitHub ως κύριο αποθετήριο προς το παρόν. Στο Codeberg, χρησιμοποίησε New Migration → GitHub και εισαγωγή από https://github.com/dwrean-net/dwrean-voice-studio. Χρειάζεται λογαριασμός/δικαίωμα εγγραφής στο Codeberg. Έλεγξε branches, tags και τυχόν Releases. Η αντιγραφή Git δεν συγχρονίζει από μόνη της τα release assets ούτε εκτελεί GitHub Actions στο Codeberg. Αποφασίζουμε ξεχωριστά τη μονόδρομη ενημέρωση και τα δικαιώματα, πριν ενεργοποιηθεί αυτοματισμός.
+Διατήρησε το GitHub ως κύριο αποθετήριο προς το παρόν. Στο Codeberg, χρησιμοποίησε New Migration → Git και εισαγωγή από https://github.com/dwrean-net/dwrean-voice-studio. Χρειάζεται λογαριασμός/δικαίωμα εγγραφής στο Codeberg. Έλεγξε branches, tags και τυχόν Releases. Η αντιγραφή Git δεν συγχρονίζει από μόνη της τα release assets ούτε εκτελεί GitHub Actions στο Codeberg. Το Codeberg δεν υποστηρίζει αυτόματο pull mirroring. Δες [τις οδηγίες μεταφοράς](CODEBERG.md) για ασφαλή ενημέρωση επιλεγμένων branches και tags.
 
 Πηγές: https://github.com/kyutai-labs/pocket-tts · https://docs.appimage.org/ · https://docs.codeberg.org/advanced/migrating-repos/ · [άδειες τρίτων](../THIRD_PARTY_NOTICES.md).

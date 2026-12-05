@@ -15,6 +15,10 @@
   <p><sub>Προβολή του πραγματικού περιβάλλοντος WPF με το ενσωματωμένο ποίημα.</sub></p>
 </div>
 
+[English documentation](README.en.md) · [Cross-platform development](docs/ARCHITECTURE.en.md)
+
+> Πειραματικός κλάδος ανάπτυξης. Για καθημερινή χρήση κατέβασε την επίσημη έκδοση Windows από τα Releases.
+
 ## Δυνατότητες
 
 - Οκτώ φυσικές ελληνικές φωνές με προεπισκόπηση.

@@ -1,0 +1,113 @@
+name: Publish Voice Studio 1.0.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dwrean-Voice-Studio-v1.0-GitHub-Source.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voice-studio-v1-publication
+  cancel-in-progress: false
+env:
+  SOURCE_ZIP: dwrean-Voice-Studio-v1.0-GitHub-Source.zip
+  SOURCE_SHA256: 7f051ed0ef611d2dbfb815a2eee3dcb3c63f17eab30ea6e0fd94d12e61aa6272
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and extract source
+        run: |
+          echo "$SOURCE_SHA256  $SOURCE_ZIP" | sha256sum --check
+          unzip -q "$SOURCE_ZIP" -d imported
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test Greek text processing
+        working-directory: imported/dwrean-voice-studio
+        run: node tests/text-engine.test.js
+      - name: Build Windows launcher and package
+        working-directory: imported/dwrean-voice-studio
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          bash launcher/build.sh
+          python3 scripts/package_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-studio-v1-windows-x64
+          path: imported/dwrean-voice-studio/dist/*
+          if-no-files-found: error
+  windows-checks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and extract source
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-FileHash $env:SOURCE_ZIP -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:SOURCE_SHA256) { throw 'Source checksum mismatch' }
+          Expand-Archive -LiteralPath $env:SOURCE_ZIP -DestinationPath imported
+      - name: Parse PowerShell and XAML; test process handling
+        working-directory: imported/dwrean-voice-studio
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $tokens = $null; $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors) { throw ($_.Name + ': ' + ($errors -join '; ')) }
+          }
+          Get-ChildItem -Filter *.xaml | ForEach-Object { $null = [xml][IO.File]::ReadAllText($_.FullName) }
+          & .\tests\process.test.ps1
+  publish:
+    needs: [build, windows-checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-studio-v1-windows-x64
+          path: ${{ runner.temp }}/release-assets
+      - name: Import source and publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ASSETS: ${{ runner.temp }}/release-assets
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release v1.0.0 already exists; refusing to overwrite it."
+            exit 1
+          fi
+          echo "$SOURCE_SHA256  $SOURCE_ZIP" | sha256sum --check
+          tempdir=$(mktemp -d)
+          unzip -q "$SOURCE_ZIP" -d "$tempdir"
+          rsync -a --exclude='.github/workflows/' "$tempdir/dwrean-voice-studio/" ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git rm -- "$SOURCE_ZIP"
+          git commit -m "Import dwrean Voice Studio 1.0.0 source and documentation"
+          git push origin HEAD:main
+          target=$(git rev-parse HEAD)
+          cd "$RELEASE_ASSETS"
+          sha256sum --check dwrean-Voice-Studio-v1.0-Windows-x64.zip.sha256
+          cd "$GITHUB_WORKSPACE"
+          gh release create v1.0.0 \
+            --target "$target" \
+            --title "dwrean Voice Studio v1.0.0" \
+            --notes-file docs/RELEASE-NOTES.md \
+            "$RELEASE_ASSETS/dwrean-Voice-Studio-v1.0-Windows-x64.zip" \
+            "$RELEASE_ASSETS/dwrean-Voice-Studio-v1.0-Windows-x64.zip.sha256"

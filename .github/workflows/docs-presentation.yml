@@ -1,0 +1,63 @@
+name: Repository presentation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/docs-presentation.yml'
+      - 'scripts/render-preview.ps1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docs-presentation
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Render actual WPF interface
+        shell: powershell
+        run: |
+          powershell.exe -NoProfile -STA -File scripts/render-preview.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Preview rendering failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-studio-preview
+          path: assets/VoiceStudio-preview.png
+          if-no-files-found: error
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-studio-preview
+          path: assets
+      - name: Publish preview and concise release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('README.md')
+          t=p.read_text()
+          marker='<!-- Interface preview is inserted by the documentation workflow. -->'
+          if marker in t:
+              p.write_text(t.replace(marker, '<div align="center">\n  <img src="assets/VoiceStudio-preview.png" alt="Περιβάλλον dwrean Voice Studio" width="100%">\n  <p><sub>Προβολή του πραγματικού περιβάλλοντος WPF με το ενσωματωμένο ποίημα.</sub></p>\n</div>'))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/VoiceStudio-preview.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Add actual WPF interface preview to README"
+            git push origin HEAD:main
+          fi
+          gh release edit v1.0.0 --notes-file docs/RELEASE-NOTES.md

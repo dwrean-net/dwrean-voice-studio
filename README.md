@@ -1,96 +1,48 @@
 <div align="center">
-  <img src="assets/VoiceStudio.png" alt="dwrean Voice Studio" width="104">
+  <img src="assets/VoiceStudio.png" width="88" alt="dwrean Voice Studio">
   <h1>dwrean Voice Studio</h1>
   <p><strong>Το κείμενό σου αποκτά φωνή.</strong></p>
-  <p>Δωρεάν ελληνικό Text-to-Speech για Windows, με φυσική ομιλία και τοπική επεξεργασία.</p>
-  <p><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-2563eb"> <img alt="Windows x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4"> <img alt="MIT" src="https://img.shields.io/badge/code%20license-MIT-green"> <img alt="Offline after setup" src="https://img.shields.io/badge/TTS-offline%20after%20setup-16803c"></p>
-  <p><a href="https://github.com/dwrean-net/dwrean-voice-studio/releases">Λήψη εφαρμογής</a> · <a href="docs/USER-GUIDE.el.md">Οδηγίες</a> · <a href="https://www.dwrean.net/">dwrean.net</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=U3JP9YC55LNEU">Δωρεά</a></p>
+  <p>Δωρεάν μετατροπή ελληνικού κειμένου σε φυσική ομιλία για Windows.</p>
+  <a href="https://github.com/dwrean-net/dwrean-voice-studio/releases/latest"><img alt="Τελευταία έκδοση" src="https://img.shields.io/github/v/release/dwrean-net/dwrean-voice-studio?label=Release&color=2563eb"></a>
+  <a href="https://github.com/dwrean-net/dwrean-voice-studio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/dwrean-net/dwrean-voice-studio/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D4">
+  <p><a href="https://github.com/dwrean-net/dwrean-voice-studio/releases/download/v1.0.0/dwrean-Voice-Studio-v1.0-Windows-x64.zip"><strong>⬇ Κατέβασε την εφαρμογή (ZIP)</strong></a> · <a href="https://www.dwrean.net/">dwrean.net</a></p>
 </div>
 
-## Τι είναι
+<!-- Interface preview is inserted by the documentation workflow. -->
 
-Το **dwrean Voice Studio** μετατρέπει ελληνικά κείμενα σε φυσική συνθετική ομιλία, αξιοποιώντας το Pocket TTS Greek της Myned AI. Δημιουργήθηκε από τον Κυριάκο Οικονομίδη του dwrean.net για ηχητικά άρθρα, εκπαιδευτικό υλικό, ποίηση και προσωπικές αφηγήσεις. Δεν χρειάζεται λογαριασμό, συνδρομή, GPU ή API key. Η παραγωγή γίνεται στον υπολογιστή σου μετά την αρχική προετοιμασία.
+## Δυνατότητες
 
-## Λήψη και πρώτη εκκίνηση
+- Οκτώ φυσικές ελληνικές φωνές με προεπισκόπηση.
+- Εισαγωγή κειμένου, TXT και DOCX, χωρίς εγκατεστημένο Word.
+- Έξυπνη εκφώνηση αριθμών, ημερομηνιών και συντομογραφιών, με προσωπικό λεξικό.
+- Εξαγωγή MP3 και WAV, ρύθμιση ταχύτητας, έντασης και παύσεων.
+- Πέντε προφίλ αφήγησης, εκτίμηση διάρκειας και αυτόματος διαχωρισμός μεγάλων κειμένων.
+- Φωτεινό και σκούρο θέμα, αποθήκευση κειμένου και προηγούμενες αφηγήσεις.
 
-1. Από τα [Releases](https://github.com/dwrean-net/dwrean-voice-studio/releases), κατέβασε το `dwrean-Voice-Studio-v1.0-Windows-x64.zip` (όχι το αυτόματο Source code ZIP).
-2. Αποσυμπίεσε ολόκληρο το αρχείο σε φάκελο όπου έχεις δικαίωμα εγγραφής, π.χ. στα Έγγραφα.
-3. **Μόνο την πρώτη φορά**, εκτέλεσε `00-StartHere.cmd` με Internet. Κατεβάζει το μοντέλο, τις φωνές, τη μηχανή Pocket TTS και το FFmpeg από τις πηγές τους. Η συνολική λήψη είναι περίπου 550–650 MB και μπορεί να αλλάξει.
-4. Εκτέλεσε `dwrean Voice Studio.exe`. Από εδώ και πέρα η σύνθεση λειτουργεί offline. Μην μετακινείς μόνο το EXE: χρειάζεται τα συνοδευτικά αρχεία του φακέλου.
+Όλα λειτουργούν τοπικά μετά την αρχική προετοιμασία, χωρίς συνδρομές, λογαριασμό ή API key.
 
-> Το δημόσιο ZIP είναι ελαφρύ πακέτο αρχικής προετοιμασίας, όχι πλήρες προφορτωμένο offline ZIP. Δεν περιλαμβάνει δυαδικά αρχεία τρίτων. Το EXE δεν είναι ψηφιακά υπογεγραμμένο. Επαλήθευσε την προέλευση και το SHA-256 του πακέτου. Μην παρακάμπτεις πολιτικές ασφαλείας της συσκευής σου.
+## Λήψη και χρήση
 
-### Αναβάθμιση από Beta
+1. Κατέβασε το [ZIP για Windows](https://github.com/dwrean-net/dwrean-voice-studio/releases/download/v1.0.0/dwrean-Voice-Studio-v1.0-Windows-x64.zip) και αποσυμπίεσέ το ολόκληρο.
+2. Εκτέλεσε το `00-StartHere.cmd` μία φορά με Internet, για τη λήψη του μοντέλου και των εξαρτήσεων.
+3. Άνοιξε το `dwrean Voice Studio.exe`, γράψε το κείμενό σου, επίλεξε φωνή και πάτησε «Δημιουργία ήχου».
 
-Κλείσε την εφαρμογή, πάρε αντίγραφο ασφαλείας και αντικατάστησε τα αρχεία στον υπάρχοντα φάκελο. Δεν χρειάζονται νέες λήψεις εφόσον το μοντέλο και το FFmpeg είναι ήδη διαθέσιμα. Οι ρυθμίσεις, το προσωπικό λεξικό και οι αφηγήσεις διατηρούνται.
+**Απαιτήσεις:** Windows 10/11 64-bit, Windows PowerShell 5.1. Προτείνονται 8 GB RAM και 3 GB ελεύθερου χώρου. Δεν απαιτείται ξεχωριστή GPU. Η εφαρμογή παραμένει φορητή μετά την προετοιμασία: μετακίνησε ολόκληρο τον φάκελο, όχι μόνο το EXE.
 
-## Βασικές δυνατότητες
+## Οδηγίες και υποστήριξη
 
-| Λειτουργία | Περιγραφή |
-|---|---|
-| Ελληνικές φωνές | 8 έτοιμες φωνές, από τις οποίες 2 με κυπριακή προφορά |
-| Κείμενο | Πληκτρολόγηση, επικόλληση, TXT και DOCX |
-| Έξυπνη εκφώνηση | Αριθμοί, ημερομηνίες, ώρες, μονάδες και συντομογραφίες |
-| Προσωπικό λεξικό | Προσθήκη, αλλαγή και διαγραφή προφορών μέσα στην εφαρμογή |
-| Μεγάλα κείμενα | Αυτόματος διαχωρισμός και συνένωση, πρόοδος και ακύρωση |
-| Ήχος | WAV PCM 24 kHz mono 16-bit, MP3 64/96/128/160 kbps |
-| Ρυθμίσεις | Ταχύτητα 0,75–1,50×, διατήρηση τόνου, παύσεις, εξισορρόπηση έντασης |
-| Προφίλ | Φυσική αφήγηση, άρθρο, audiobook, ποίηση, εκπαιδευτικό υλικό |
-| Εργασία | Προεπισκόπηση, αναπαραγωγή WAV, μεταδεδομένα MP3, επαναφόρτωση αφηγήσεων |
-| Περιβάλλον | Φωτεινό/σκούρο θέμα, εκτίμηση διάρκειας, τοπική αυτόματη αποθήκευση |
+[Οδηγός χρήσης](docs/USER-GUIDE.el.md) · [Ιστορικό εκδόσεων](CHANGELOG.md) · [Ιδιωτικότητα](docs/PRIVACY.el.md) · [Αναφορά προβλήματος](https://github.com/dwrean-net/dwrean-voice-studio/issues) · [Συνεισφορές](CONTRIBUTING.md)
 
-## Γρήγορη χρήση
+Η ακεραιότητα της έκδοσης ελέγχεται με SHA-256. Δες την [αναφορά ελέγχου](https://github.com/dwrean-net/dwrean-voice-studio/releases/download/v1.0.0/INTEGRITY-v1.0.0.txt) και τα [αποτυπώματα αρχείων](https://github.com/dwrean-net/dwrean-voice-studio/releases/download/v1.0.0/SHA256SUMS-v1.0.0.txt). Το EXE δεν διαθέτει ψηφιακή υπογραφή Authenticode.
 
-Επίλεξε μια φωνή, επικόλλησε το κείμενό σου ή άνοιξε ένα TXT/DOCX. Πάτησε «Προεπισκόπηση κειμένου» για να ελέγξεις την εκφώνηση. Διάλεξε WAV ή MP3 και πάτησε «Δημιουργία ήχου». Στη συνέχεια άκουσε ή αποθήκευσε το αρχείο όπου θέλεις. Το κουμπί «Δοκιμαστικό ποίημα» φορτώνει τα «Κεριά» του Κ. Π. Καβάφη.
+## Δημιουργός και άδεια
 
-## Απαιτήσεις
+Κυριάκος Οικονομίδης — [dwrean.net](https://www.dwrean.net/).
 
-- Windows 10 (22H2) ή Windows 11, x64, Windows PowerShell 5.1, WPF/.NET Framework, Windows Script Host και curl.exe.
-- Προτεινόμενα: σύγχρονος πολυπύρηνος CPU, 8 GB RAM, τουλάχιστον 3 GB ελεύθερα για προετοιμασία, περισσότερα για μεγάλα κείμενα. Πρόκειται για εκτιμήσεις, όχι πιστοποιημένα ελάχιστα.
-- Internet για την πρώτη προετοιμασία και για προαιρετικούς εξωτερικούς συνδέσμους. Δεν απαιτείται εγκατάσταση Python ή FFmpeg στο σύστημα ούτε δικαιώματα διαχειριστή.
+Η εφαρμογή διατίθεται με [MIT License](LICENSE) για τον δικό της κώδικα. Αξιοποιεί το [Pocket TTS Greek](https://huggingface.co/myned-ai/pocket-tts-greek) της Myned AI, το Pocket TTS της Kyutai και το FFmpeg. [Άδειες τρίτων](THIRD_PARTY_NOTICES.md).
 
-## Ιδιωτικότητα και περιορισμοί
+Αν σου αρέσει η εφαρμογή, μπορείς να συνεισφέρεις με όποιο ποσό θέλεις.
 
-Η σύνθεση δεν χρησιμοποιεί απομακρυσμένο API. Τα πρόχειρα, οι ρυθμίσεις, το λεξικό και τα αποτελέσματα μένουν στον φάκελο της εφαρμογής. Δεν υπάρχει ενσωματωμένη τηλεμετρία της εφαρμογής. Οι εξωτερικές λήψεις και οι σύνδεσμοι πραγματοποιούν σύνδεση μόνο όταν τους χρησιμοποιείς. Μην δημοσιεύεις τα αρχεία εργασίας ή logs χωρίς έλεγχο. [Περισσότερα για την ιδιωτικότητα](docs/PRIVACY.el.md).
-
-Δεν υπάρχει τεχνητό όριο χαρακτήρων, αλλά ισχύουν οι φυσικοί περιορισμοί του δίσκου, της μνήμης και του WAV RIFF (περίπου 4 GiB). Η ελληνική προφορά ενδέχεται να χρειάζεται διόρθωση. Η εκτίμηση διάρκειας δεν είναι εγγυημένη. PDF/OCR, DOC, κλωνοποίηση φωνής και προηγμένος player δεν περιλαμβάνονται στην έκδοση 1.0. Δες [τον οδηγό](docs/USER-GUIDE.el.md) για λεπτομέρειες.
-
-## Έλεγχος ακεραιότητας και ασφάλεια
-
-Το GitHub εμφανίζει το SHA-256 του αρχικού ZIP. Η διαδικασία [Release integrity](https://github.com/dwrean-net/dwrean-voice-studio/actions/workflows/release-integrity.yml) ελέγχει ανεξάρτητα το ήδη δημοσιευμένο πακέτο σε Windows, συγκρίνει τα αποτυπώματα και ελέγχει τη δομή του EXE (PE32+ x64, ASLR και NX). Αναφορά αποτελεσμάτων και SHA-256 κάθε αρχείου διατίθενται στα assets του [Release v1.0.0](https://github.com/dwrean-net/dwrean-voice-studio/releases/tag/v1.0.0), μετά την επιτυχή ολοκλήρωση της διαδικασίας.
-
-Για τοπική επαλήθευση, άνοιξε PowerShell στον φάκελο λήψης και εκτέλεσε:
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dwrean-Voice-Studio-v1.0-Windows-x64.zip'
-```
-
-Το αναμενόμενο SHA-256 του ZIP v1.0.0 είναι `fce0302377489cb01693b0dc76de72267f4cd1424c73798da4fb4e9eece4d01c`.
-
-Μετά την αποσυμπίεση, μπορείς να ελέγξεις και το EXE μέσα στον φάκελο της εφαρμογής:
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dwrean Voice Studio.exe'
-Get-AuthenticodeSignature -LiteralPath '.\dwrean Voice Studio.exe'
-```
-
-Σύγκρινε το πρώτο αποτέλεσμα με την τιμή του EXE στο `SHA256SUMS-v1.0.0.txt`. Ο έλεγχος ακεραιότητας δεν είναι έλεγχος antivirus, πιστοποίηση SmartScreen ή ψηφιακή υπογραφή. Το εκτελέσιμο v1.0.0 δεν έχει πιστοποιητικό Authenticode. Μην απενεργοποιείς την προστασία των Windows για να εκτελέσεις την εφαρμογή. Αν ο έλεγχος αποτύχει, μην εκτελέσεις το αρχείο.
-
-## Τεκμηρίωση
-
-- [Οδηγός χρήσης και αντιμετώπισης προβλημάτων](docs/USER-GUIDE.el.md)
-- [Ιδιωτικότητα](docs/PRIVACY.el.md)
-- [Ιστορικό αλλαγών](CHANGELOG.md)
-- [Οδηγίες ανάπτυξης και δοκιμών](CONTRIBUTING.md)
-- [Άδειες τρίτων](THIRD_PARTY_NOTICES.md)
-- [Πολιτική αναφοράς προβλημάτων ασφαλείας](SECURITY.md)
-
-## Άδεια και ευχαριστίες
-
-Ο κώδικας του dwrean Voice Studio διατίθεται με [MIT License](LICENSE). Το [Pocket TTS Greek](https://huggingface.co/myned-ai/pocket-tts-greek) της Myned AI (CC BY 4.0), το [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) της Kyutai (MIT για τον κώδικα) και το [FFmpeg](https://ffmpeg.org/) διατηρούν τις δικές τους άδειες. Τα δείγματα φωνών αναφέρονται από τη Myned AI ως CC0. Η εφαρμογή δεν αποτελεί επίσημο προϊόν των παραπάνω δημιουργών.
-
-## Στήριξε την προσπάθεια
-
-Δημιουργός: **Κυριάκος Οικονομίδης — [dwrean.net](https://www.dwrean.net/)**.
-
-Αν σου αρέσει η εφαρμογή, μπορείς να συνεισφέρεις με όποιο ποσό θέλεις μέσω [PayPal](https://www.paypal.com/donate/?hosted_button_id=U3JP9YC55LNEU). Όλες οι λειτουργίες παραμένουν δωρεάν.
+[Προαιρετική δωρεά μέσω PayPal](https://www.paypal.com/donate/?hosted_button_id=U3JP9YC55LNEU)

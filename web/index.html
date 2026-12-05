@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dwrean Voice Studio — Ελληνικό κείμενο</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101827;color:#e5edf9}*{box-sizing:border-box}main{max-width:1100px;margin:40px auto;padding:0 20px}header{display:flex;align-items:center;gap:14px}header img{width:56px;height:56px}h1{font-size:clamp(24px,4vw,36px);margin:0}p{color:#a8b9ce}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}article{padding:18px;background:#1a2638;border-radius:12px}label{display:block;font-weight:600;margin:8px 0}textarea{width:100%;min-height:240px;padding:12px;border:1px solid #394b63;border-radius:8px;background:#101827;color:inherit;font:inherit;resize:vertical}#lexicon{min-height:70px}button{background:#2878da;color:white;border:0;border-radius:6px;padding:10px 15px;font:inherit;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#26384f}a{color:#8fcaff}small{color:#a8b9ce}button:focus-visible,textarea:focus-visible{outline:2px solid #6ee7b7;outline-offset:3px}
+</style></head>
+<body><main><header><img src="../assets/VoiceStudio.png" alt=""><div><h1>dwrean Voice Studio</h1><small>Πειραματική προεπισκόπηση κειμένου για browser</small></div></header>
+<p>Η επεξεργασία γίνεται τοπικά στον browser. Η δοκιμή δεν παράγει ήχο και δεν χρησιμοποιεί εξωτερικές υπηρεσίες.</p>
+<section><article><label for="source">Αρχικό κείμενο</label><textarea id="source" placeholder="Γράψε ή επικόλλησε το κείμενό σου."></textarea>
+<label for="lexicon">Προσωπικό λεξικό (προαιρετικό)</label><textarea id="lexicon" placeholder="Blogger = μπλόγκερ"></textarea>
+<button id="normalize">Επεξεργασία κειμένου</button><button class="secondary" id="sample">Δοκιμαστικό κείμενο</button><button class="secondary" id="clear">Καθαρισμός</button></article>
+<article><label for="result">Κείμενο εκφώνησης</label><textarea id="result" readonly></textarea><p id="status" role="status" aria-live="polite"></p><button class="secondary" id="save">Αποθήκευση TXT</button></article></section>
+<p><a href="https://www.dwrean.net/">dwrean.net</a> · <a href="https://github.com/dwrean-net/dwrean-voice-studio">GitHub</a> · MIT</p>
+</main><script src="greek-text.js"></script><script>
+(function(){
+const $=id=>document.getElementById(id);
+function normalize(){
+  const lex=$('lexicon').value.split(/\r?\n/).map(line=>{const i=line.indexOf('=');return i>0?[line.slice(0,i).trim(),line.slice(i+1).trim()]:null;}).filter(p=>p&&p[0]&&p[1]);
+  const result=window.DwreanGreekText.normalize($('source').value,lex);
+  $('result').value=result;
+  $('status').textContent=result.length+' χαρακτήρες · '+window.DwreanGreekText.split(result,300).length+' τμήματα αφήγησης';
+}
+$('normalize').onclick=normalize;
+$('sample').onclick=()=>{$('source').value='Στις 05/12/2026, στις 10:30, το dwrean.net παρουσίασε μια εφαρμογή για Windows 11. Είναι 100% δωρεάν.';normalize();};
+$('clear').onclick=()=>{$('source').value='';$('result').value='';$('status').textContent='';};
+$('save').onclick=()=>{if(!$('result').value)return;const url=URL.createObjectURL(new Blob(['\uFEFF',$('result').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='greek-text.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+})();
+</script></body></html>

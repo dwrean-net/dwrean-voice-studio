@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/text-engine.test.js
+      - run: node scripts/build-web.js --check
+      - run: node tests/browser-text.test.js
       - run: sudo apt-get update && sudo apt-get install -y clang lld
       - run: bash launcher/build.sh
       - run: python3 scripts/package_release.py

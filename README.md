@@ -55,6 +55,27 @@
 
 Δεν υπάρχει τεχνητό όριο χαρακτήρων, αλλά ισχύουν οι φυσικοί περιορισμοί του δίσκου, της μνήμης και του WAV RIFF (περίπου 4 GiB). Η ελληνική προφορά ενδέχεται να χρειάζεται διόρθωση. Η εκτίμηση διάρκειας δεν είναι εγγυημένη. PDF/OCR, DOC, κλωνοποίηση φωνής και προηγμένος player δεν περιλαμβάνονται στην έκδοση 1.0. Δες [τον οδηγό](docs/USER-GUIDE.el.md) για λεπτομέρειες.
 
+## Έλεγχος ακεραιότητας και ασφάλεια
+
+Το GitHub εμφανίζει το SHA-256 του αρχικού ZIP. Η διαδικασία [Release integrity](https://github.com/dwrean-net/dwrean-voice-studio/actions/workflows/release-integrity.yml) ελέγχει ανεξάρτητα το ήδη δημοσιευμένο πακέτο σε Windows, συγκρίνει τα αποτυπώματα και ελέγχει τη δομή του EXE (PE32+ x64, ASLR και NX). Αναφορά αποτελεσμάτων και SHA-256 κάθε αρχείου διατίθενται στα assets του [Release v1.0.0](https://github.com/dwrean-net/dwrean-voice-studio/releases/tag/v1.0.0), μετά την επιτυχή ολοκλήρωση της διαδικασίας.
+
+Για τοπική επαλήθευση, άνοιξε PowerShell στον φάκελο λήψης και εκτέλεσε:
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dwrean-Voice-Studio-v1.0-Windows-x64.zip'
+```
+
+Το αναμενόμενο SHA-256 του ZIP v1.0.0 είναι `fce0302377489cb01693b0dc76de72267f4cd1424c73798da4fb4e9eece4d01c`.
+
+Μετά την αποσυμπίεση, μπορείς να ελέγξεις και το EXE μέσα στον φάκελο της εφαρμογής:
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dwrean Voice Studio.exe'
+Get-AuthenticodeSignature -LiteralPath '.\dwrean Voice Studio.exe'
+```
+
+Σύγκρινε το πρώτο αποτέλεσμα με την τιμή του EXE στο `SHA256SUMS-v1.0.0.txt`. Ο έλεγχος ακεραιότητας δεν είναι έλεγχος antivirus, πιστοποίηση SmartScreen ή ψηφιακή υπογραφή. Το εκτελέσιμο v1.0.0 δεν έχει πιστοποιητικό Authenticode. Μην απενεργοποιείς την προστασία των Windows για να εκτελέσεις την εφαρμογή. Αν ο έλεγχος αποτύχει, μην εκτελέσεις το αρχείο.
+
 ## Τεκμηρίωση
 
 - [Οδηγός χρήσης και αντιμετώπισης προβλημάτων](docs/USER-GUIDE.el.md)

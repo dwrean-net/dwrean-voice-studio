@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
       - name: Compare public Git references
@@ -56,6 +57,18 @@ jobs:
           SH
           chmod 700 "$askpass"
           export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/development/cross-platform:refs/remotes/origin/development/cross-platform' --tags
           git -c credential.helper= push --atomic https://codeberg.org/kiriakosGR/dwrean-voice-studio.git refs/remotes/origin/main:refs/heads/main refs/remotes/origin/development/cross-platform:refs/heads/development/cross-platform
           git -c credential.helper= push --tags https://codeberg.org/kiriakosGR/dwrean-voice-studio.git
+          remote=https://codeberg.org/kiriakosGR/dwrean-voice-studio.git
+          for branch in main development/cross-platform; do
+            expected=$(git rev-parse "refs/remotes/origin/$branch")
+            actual=$(git ls-remote --heads "$remote" "refs/heads/$branch" | cut -f1)
+            [[ "$expected" == "$actual" ]] || { echo "Verification failed: $branch"; exit 1; }
+            echo "Verified synchronized: $branch"
+          done
+          expected=$(git rev-parse refs/tags/v1.0.0)
+          actual=$(git ls-remote --tags "$remote" refs/tags/v1.0.0 | cut -f1)
+          [[ "$expected" == "$actual" ]] || { echo "Tag verification failed"; exit 1; }
+          echo "Verified synchronized: v1.0.0"
           echo "Synchronization completed without force or deletion."

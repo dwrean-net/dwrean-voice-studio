@@ -1,16 +1,20 @@
 name: CI
 on:
   push:
-    paths-ignore:
-      - 'dwrean-Voice-Studio-v1.0-GitHub-Source.zip'
-      - '.github/workflows/publish-v1.yml'
+    paths:
+      - '**.ps1'
+      - '**.js'
+      - '**.xaml'
+      - 'launcher/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'VERSION'
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   text-and-launcher:
-    if: ${{ hashFiles('tests/text-engine.test.js') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +31,6 @@ jobs:
           path: dist/*
           if-no-files-found: error
   windows-checks:
-    if: ${{ hashFiles('tests/process.test.ps1') != '' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

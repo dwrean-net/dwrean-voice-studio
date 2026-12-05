@@ -10,7 +10,10 @@
   <p><a href="https://github.com/dwrean-net/dwrean-voice-studio/releases/download/v1.0.0/dwrean-Voice-Studio-v1.0-Windows-x64.zip"><strong>⬇ Κατέβασε την εφαρμογή (ZIP)</strong></a> · <a href="https://www.dwrean.net/">dwrean.net</a></p>
 </div>
 
-<!-- Interface preview is inserted by the documentation workflow. -->
+<div align="center">
+  <img src="assets/VoiceStudio-preview.png" alt="Περιβάλλον dwrean Voice Studio" width="100%">
+  <p><sub>Προβολή του πραγματικού περιβάλλοντος WPF με το ενσωματωμένο ποίημα.</sub></p>
+</div>
 
 ## Δυνατότητες
 

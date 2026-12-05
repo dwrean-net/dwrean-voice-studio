@@ -1,0 +1,74 @@
+name: Codeberg synchronization
+on:
+  push:
+    branches: [main, development/cross-platform]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: codeberg-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare public Git references
+        shell: bash
+        run: |
+          set -euo pipefail
+          remote=https://codeberg.org/kiriakosGR/dwrean-voice-studio.git
+          git ls-remote --heads --tags "$remote" > "$RUNNER_TEMP/codeberg-refs"
+          git ls-remote --heads --tags origin > "$RUNNER_TEMP/github-refs"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          def refs(name):
+              return {ref: sha for sha, ref in (line.split() for line in (Path(os.environ['RUNNER_TEMP']) / name).read_text().splitlines())}
+          source, target = refs('github-refs'), refs('codeberg-refs')
+          for ref in ('refs/heads/main', 'refs/heads/development/cross-platform', 'refs/tags/v1.0.0'):
+              print(f'{ref}: ' + ('MATCH' if ref in source and source[ref] == target.get(ref) else 'DIFFERENT or MISSING'))
+          PY
+      - name: Sync selected branches and tags when authorized
+        shell: bash
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CODEBERG_TOKEN" ]]; then
+            echo "Read-only verification complete. No Codeberg write credential configured."
+            exit 0
+          fi
+          umask 077
+          askpass=$(mktemp)
+          trap 'rm -f "$askpass"' EXIT
+          cat > "$askpass" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' 'kiriakosGR' ;;
+            *Password*) printf '%s\n' "$CODEBERG_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          SH
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/development/cross-platform:refs/remotes/origin/development/cross-platform' --tags
+          git -c credential.helper= push --atomic https://codeberg.org/kiriakosGR/dwrean-voice-studio.git refs/remotes/origin/main:refs/heads/main refs/remotes/origin/development/cross-platform:refs/heads/development/cross-platform
+          git -c credential.helper= push --tags https://codeberg.org/kiriakosGR/dwrean-voice-studio.git
+          remote=https://codeberg.org/kiriakosGR/dwrean-voice-studio.git
+          for branch in main development/cross-platform; do
+            expected=$(git rev-parse "refs/remotes/origin/$branch")
+            actual=$(git ls-remote --heads "$remote" "refs/heads/$branch" | cut -f1)
+            [[ "$expected" == "$actual" ]] || { echo "Verification failed: $branch"; exit 1; }
+            echo "Verified synchronized: $branch"
+          done
+          expected=$(git rev-parse refs/tags/v1.0.0)
+          actual=$(git ls-remote --tags "$remote" refs/tags/v1.0.0 | cut -f1)
+          [[ "$expected" == "$actual" ]] || { echo "Tag verification failed"; exit 1; }
+          echo "Verified synchronized: v1.0.0"
+          echo "Synchronization completed without force or deletion."

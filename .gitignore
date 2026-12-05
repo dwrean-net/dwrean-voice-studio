@@ -1,0 +1,18 @@
+/engine/
+/models/
+/voices/
+/downloads/
+/output/
+/logs/
+/cache/
+/licenses/
+/tools/
+/dist/
+/data/*
+!/data/pronunciation.example.tsv
+/dwrean Voice Studio.exe
+*.part
+*.bak
+__pycache__/
+.DS_Store
+Thumbs.db
